@@ -5,12 +5,12 @@ class Fang < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/mikestangdevs/fang/releases/download/v0.2.2/fang-v0.2.2-x86_64-unknown-linux-static.tar.gz"
-      sha256 "40bfc2d4fb3bc50b577d9f6059c1d86479e1c3e2818c05dd68851d012d49fbea"
+      url "https://github.com/mikestangdevs/fang/releases/download/v0.2.3/fang-v0.2.3-x86_64-unknown-linux-static.tar.gz"
+      sha256 "819e599c264cc0cbc97617bb92fc822716f094956a4f08952688a5c1e3514833"
     end
   end
 
-  # The v0.2.2 release tarball names the binary `fang`; install it as `fng`,
+  # The v0.2.3 release tarball names the binary `fang`; install it as `fng`,
   # fang's command name.
   def install
     bin.install "fang" => "fng"
@@ -22,7 +22,7 @@ class Fang < Formula
 
   test do
     (testpath/"test.txt").write("hello needle world\n")
-    assert_match "fang 0.2.2", shell_output("#{bin}/fng --version")
+    assert_match "fang 0.2.3", shell_output("#{bin}/fng --version")
     assert_match "1:hello needle world", shell_output("#{bin}/fng -n needle #{testpath}/test.txt")
     assert_match "needle", shell_output("#{bin}/fng -P '(?<=hello )[a-z]+' #{testpath}/test.txt")
   end
